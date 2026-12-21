@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name — Portfolio</title>
+  <meta name="description" content="Портфолио на Your Name — креатор, дизајнер, визуелен раскажувач." />
+
+  <!-- Google Fonts: Syne (наслови) + Inter (текст) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ==================== HEADER / НАВИГАЦИЈА ==================== -->
+  <header class="header" id="header">
+    <!-- ЗАМЕНИ: Твоето име / лого -->
+    <a href="#top" class="logo">YOUR NAME</a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Мени" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#media">Media</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+      <!--
+        ЗАМЕНИ: Видео во позадина -> assets/videos/hero-bg.mp4
+        Ако немаш видео, избриши го <video> и остави ја сликата подолу.
+      -->
+      <video
+        class="hero__bg"
+        autoplay muted loop playsinline
+        poster="assets/images/hero-poster.jpg"
+      >
+        <source src="assets/videos/hero-bg.mp4" type="video/mp4" />
+      </video>
+      <div class="hero__overlay"></div>
+
+      <div class="hero__content">
+        <!-- ЗАМЕНИ: Наслов и поднаслов -->
+        <h1 class="hero__title">
+          <span class="line"><span class="line__inner">Visual</span></span>
+          <span class="line"><span class="line__inner">Storyteller</span></span>
+        </h1>
+        <p class="hero__subtitle reveal">
+          Фотограф и режисер — создавам визуелни приказни со фокус на светлина, движење и емоција.
+        </p>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Скролај надолу">
+        <span class="scroll-indicator__text">Scroll</span>
+        <span class="scroll-indicator__line"></span>
+      </a>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__text">
+          <p class="eyebrow reveal">01 — About</p>
+          <h2 class="section__title reveal">Создавам слики што остануваат.</h2>
+          <!-- ЗАМЕНИ: Твојата кратка биографија -->
+          <p class="reveal">
+            Јас сум [Твоето име], креатор со повеќе од X години искуство во фотографија, видео и визуелен дизајн.
+            Работам со брендови, уметници и компании за да ги претворам идеите во силни визуелни приказни.
+          </p>
+          <p class="reveal">
+            Мојот пристап е едноставен: минимализам, внимание на детали и емоција во секој кадар.
+          </p>
+        </div>
+
+        <figure class="about__image reveal">
+          <!-- ЗАМЕНИ: Твој портрет -> assets/images/portrait.jpg -->
+          <img src="assets/images/portrait.jpg" alt="Портрет" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== SELECTED WORK ==================== -->
+    <section class="section work" id="work">
+      <div class="container">
+        <p class="eyebrow reveal">02 — Selected Work</p>
+        <h2 class="section__title reveal">Избрани проекти</h2>
+
+        <!-- Асиметричен grid. Класите card--wide / card--tall ја менуваат големината. -->
+        <div class="work__grid">
+
+          <!-- Проект 1: СЛИКА -->
+          <article class="card card--wide reveal">
+            <div class="card__media">
+              <!-- ЗАМЕНИ: assets/images/project-1.jpg -->
+              <img src="assets/images/project-1.jpg" alt="Проект 1" loading="lazy" />
+            </div>
+            <div class="card__info"><h3>Project One</h3><span>Photography — 2025</span></div>
+          </article>
+
+          <!-- Проект 2: ВИДЕО (се пушта само на hover) -->
+          <article class="card card--tall reveal">
+            <div class="card__media">
+              <!-- ЗАМЕНИ: assets/videos/project-2.mp4 и постер assets/images/project-2.jpg -->
+              <video class="hover-video" muted loop playsinline preload="metadata"
+                     poster="assets/images/project-2.jpg">
+                <source src="assets/videos/project-2.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="card__info"><h3>Project Two</h3><span>Film — 2025</span></div>
+          </article>
+
+          <!-- Проект 3: СЛИКА -->
+          <article class="card reveal">
+            <div class="card__media">
+              <!-- ЗАМЕНИ: assets/images/project-3.jpg -->
+              <img src="assets/images/project-3.jpg" alt="Проект 3" loading="lazy" />
+            </div>
+            <div class="card__info"><h3>Project Three</h3><span>Branding — 2024</span></div>
+          </article>
+
+          <!-- Проект 4: ВИДЕО -->
+          <article class="card card--wide reveal">
+            <div class="card__media">
+              <!-- ЗАМЕНИ: assets/videos/project-4.mp4 и постер assets/images/project-4.jpg -->
+              <video class="hover-video" muted loop playsinline preload="metadata"
+                     poster="assets/images/project-4.jpg">
+                <source src="assets/videos/project-4.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="card__info"><h3>Project Four</h3><span>Motion — 2024</span></div>
+          </article>
+
+          <!-- Проект 5: СЛИКА -->
+          <article class="card reveal">
+            <div class="card__media">
+              <!-- ЗАМЕНИ: assets/images/project-5.jpg -->
+              <img src="assets/images/project-5.jpg" alt="Проект 5" loading="lazy" />
+            </div>
+            <div class="card__info"><h3>Project Five</h3><span>Editorial — 2024</span></div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MEDIA ==================== -->
+    <section class="section media" id="media">
+      <div class="container">
+        <p class="eyebrow reveal">03 — Media</p>
+        <h2 class="section__title reveal">Video story</h2>
+
+        <!--
+          ЗА НОВО КОЛО: копирај еден <article class="round"> блок.
+          Секое коло автоматски почнува во нов ред; видеата внатре се редат
+          по 1, 2 или 3 во ред (според бројот на видеа и ширината на екранот).
+          Видеата се во папката assets/video/ (еднина, како во твоите патеки).
+        -->
+        <div class="rounds">
+
+          <article class="round reveal">
+            <header class="round__head">
+              <span class="round__no">14. коло</span>
+              <h3 class="round__match">РК Прилеп - РК ПРОЛЕТ 62</h3>
+              <span class="round__date">21-NOV-2026</span>
+            </header>
+            <div class="round__videos" data-count="3">
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК Прилеп - РК ПРОЛЕТ 62"><source src="./assets/video/rk%20prilep%20-%20rk%20prolet_01.mp4" type="video/mp4" /></video>
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК Прилеп - РК ПРОЛЕТ 62"><source src="./assets/video/rk%20prilep%20-%20rk%20prolet_03.mp4" type="video/mp4" /></video>
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК Прилеп - РК ПРОЛЕТ 62"><source src="./assets/video/rk%20prilep%20-%20rk%20prolet_04.mp4" type="video/mp4" /></video>
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК Прилеп - РК ПРОЛЕТ 62"><source src="./assets/video/rk%20prilep%20-%20rk%20prolet_05.mp4" type="video/mp4" /></video>
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК Прилеп - РК ПРОЛЕТ 62"><source src="./assets/video/rk%20prilep%20-%20rk%20prolet_06.mp4" type="video/mp4" /></video>
+            </div>
+            <a class="round__full" href="https://www.youtube.com/live/Bjxbs88yeI0?si=3185NwdkjPW1Stn_" target="_blank" rel="noopener">Full match ↗</a>
+          </article>
+
+          <article class="round reveal">
+            <header class="round__head">
+              <span class="round__no">13. коло</span>
+              <h3 class="round__match">РК ПРОЛЕТ 62 - Еурофарм Пелистер</h3>
+              <span class="round__date">05-DEC-2026</span>
+            </header>
+            <p class="round__soon">Видеата наскоро</p>
+          </article>
+
+          <article class="round reveal">
+            <header class="round__head">
+              <span class="round__no">12. коло</span>
+              <h3 class="round__match">РК Алкалоид Ракомет - РК ПРОЛЕТ 62</h3>
+              <span class="round__date">28-NOV-2026</span>
+            </header>
+            <p class="round__soon">Видеата наскоро</p>
+          </article>
+
+          <article class="round reveal">
+            <header class="round__head">
+              <span class="round__no">11. коло</span>
+              <h3 class="round__match">РК ПРОЛЕТ 62 - ГРК Преспа 2025</h3>
+              <span class="round__date">21-NOV-2026</span>
+            </header>
+            <div class="round__videos" data-count="1">
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК ПРОЛЕТ 62 - ГРК Преспа 2025"><source src="./assets/video/Prolet-Prespa_01.mp4" type="video/mp4" /></video>
+            </div>
+            <a class="round__full" href="https://www.youtube.com/live/CGpO0tRIYAo?si=84Q0Po_BquAVTFMM" target="_blank" rel="noopener">Full match ↗</a>
+          </article>
+
+          <article class="round reveal">
+            <header class="round__head">
+              <span class="round__no">10. коло</span>
+              <h3 class="round__match">РК Струга - РК ПРОЛЕТ 62</h3>
+              <span class="round__date">15-NOV-2026</span>
+            </header>
+            <div class="round__videos" data-count="3">
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК Струга - РК ПРОЛЕТ 62"><source src="./assets/video/Struga-Prolet_1gol.mp4" type="video/mp4" /></video>
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК Струга - РК ПРОЛЕТ 62"><source src="./assets/video/Struga-Prolet_2gol.mp4" type="video/mp4" /></video>
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК Струга - РК ПРОЛЕТ 62"><source src="./assets/video/Struga-Prolet_3gol.mp4" type="video/mp4" /></video>
+            </div>
+            <a class="round__full" href="https://www.youtube.com/live/CGpO0tRIYAo?si=84Q0Po_BquAVTFMM" target="_blank" rel="noopener">Full match ↗</a>
+          </article>
+
+          <article class="round reveal">
+            <header class="round__head">
+              <span class="round__no">09. коло · Прва машка лига</span>
+              <h3 class="round__match">РК ПРОЛЕТ 62 - РК Македонија Ѓорче Петров</h3>
+              <span class="round__date">14-NOV-2026</span>
+            </header>
+            <div class="round__videos" data-count="1">
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК ПРОЛЕТ 62 - РК Македонија Ѓорче Петров"><source src="./assets/video/Prolet-G_Petrov_2Gol.mp4" type="video/mp4" /></video>
+            </div>
+            <a class="round__full" href="https://www.youtube.com/live/J8y_2U4FoWo?si=1f09gPPC7elxkOhF" target="_blank" rel="noopener">Full match ↗</a>
+          </article>
+
+          <article class="round reveal">
+            <header class="round__head">
+              <span class="round__no">09. коло</span>
+              <h3 class="round__match">РК ПРОЛЕТ 62 - ГРК Тиквеш 2014</h3>
+              <span class="round__date"></span>
+            </header>
+            <div class="round__videos" data-count="3">
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК ПРОЛЕТ 62 - ГРК Тиквеш 2014"><source src="./assets/video/Prolet-Tikves_01.mp4" type="video/mp4" /></video>
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК ПРОЛЕТ 62 - ГРК Тиквеш 2014"><source src="./assets/video/Prolet-Tikves_02.mp4" type="video/mp4" /></video>
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК ПРОЛЕТ 62 - ГРК Тиквеш 2014"><source src="./assets/video/Prolet-Tikves_03.mp4" type="video/mp4" /></video>
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК ПРОЛЕТ 62 - ГРК Тиквеш 2014"><source src="./assets/video/Prolet-Tikves_04.mp4" type="video/mp4" /></video>
+            </div>
+            <a class="round__full" href="https://www.youtube.com/live/usDnOhzonts?si=GidKi1F4176ZDDXX" target="_blank" rel="noopener">Full match ↗</a>
+          </article>
+
+          <article class="round reveal">
+            <header class="round__head">
+              <span class="round__no">08. коло</span>
+              <h3 class="round__match">Еурофарм Пелистер 2 - РК ПРОЛЕТ 62</h3>
+              <span class="round__date"></span>
+            </header>
+            <div class="round__videos" data-count="1">
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="Еурофарм Пелистер 2 - РК ПРОЛЕТ 62"><source src="./assets/video/EurofarmPelister2%20-%20Prolet%2001.mp4" type="video/mp4" /></video>
+            </div>
+            <a class="round__full" href="https://www.youtube.com/live/R6MLhpqWszI?si=SczU7XOLNhtkog73" target="_blank" rel="noopener">Full match ↗</a>
+          </article>
+
+          <article class="round reveal">
+            <header class="round__head">
+              <span class="round__no">07. коло</span>
+              <h3 class="round__match">РК ПРОЛЕТ 62 - РК Прилеп</h3>
+              <span class="round__date"></span>
+            </header>
+            <div class="round__videos" data-count="3">
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК ПРОЛЕТ 62 - РК Прилеп"><source src="./assets/video/Prolet-Prilep_01.mp4" type="video/mp4" /></video>
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК ПРОЛЕТ 62 - РК Прилеп"><source src="./assets/video/Prolet-Prilep_02.mp4" type="video/mp4" /></video>
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК ПРОЛЕТ 62 - РК Прилеп"><source src="./assets/video/Prolet-Prilep_03.mp4" type="video/mp4" /></video>
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК ПРОЛЕТ 62 - РК Прилеп"><source src="./assets/video/Prolet-Prilep_04.mp4" type="video/mp4" /></video>
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК ПРОЛЕТ 62 - РК Прилеп"><source src="./assets/video/Prolet-Prilep_05.mp4" type="video/mp4" /></video>
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК ПРОЛЕТ 62 - РК Прилеп"><source src="./assets/video/Prolet-Prilep_06.mp4" type="video/mp4" /></video>
+            </div>
+            <a class="round__full" href="https://www.youtube.com/live/j3vflrLmjK0?si=rdyu7Z8NurYFLoCn" target="_blank" rel="noopener">Full match ↗</a>
+          </article>
+
+          <article class="round reveal">
+            <header class="round__head">
+              <span class="round__no">07. коло</span>
+              <h3 class="round__match">РК ПРОЛЕТ 62 - Алкалоид Ракомет</h3>
+              <span class="round__date"></span>
+            </header>
+            <div class="round__videos" data-count="3">
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК ПРОЛЕТ 62 - Алкалоид Ракомет"><source src="./assets/video/Prolet-Alkaloid_01.mp4" type="video/mp4" /></video>
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК ПРОЛЕТ 62 - Алкалоид Ракомет"><source src="./assets/video/Prolet-Alkaloid_02.mp4" type="video/mp4" /></video>
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК ПРОЛЕТ 62 - Алкалоид Ракомет"><source src="./assets/video/Prolet-Alkaloid_03.mp4" type="video/mp4" /></video>
+              <video class="hover-video" controls muted loop playsinline preload="metadata" title="РК ПРОЛЕТ 62 - Алкалоид Ракомет"><source src="./assets/video/Prolet-Alkaloid_04.mp4" type="video/mp4" /></video>
+            </div>
+            <a class="round__full" href="https://youtu.be/Swb4s2wDDjI?si=bRsaVqetbFs4aMJ0" target="_blank" rel="noopener">Full match ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== CONTACT / FOOTER ==================== -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <p class="eyebrow reveal">04 — Contact</p>
+      <!-- ЗАМЕНИ: Твојот е-маил -->
+      <a href="mailto:hello@yourname.com" class="footer__cta reveal">
+        Да соработуваме<span class="arrow">↗</span>
+      </a>
+      <p class="footer__email reveal"><a href="mailto:hello@yourname.com">hello@yourname.com</a></p>
+
+      <div class="footer__bottom">
+        <!-- ЗАМЕНИ: Линкови до социјални мрежи -->
+        <ul class="socials">
+          <li><a href="https://instagram.com/yourname" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://linkedin.com/in/yourname" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://behance.net/yourname" target="_blank" rel="noopener">Behance</a></li>
+          <li><a href="https://youtube.com/@yourname" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+        <p class="copyright">© <span id="year"></span> Your Name. Сите права се задржани.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

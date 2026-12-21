@@ -1,0 +1,236 @@
+/* =========================================================
+   PORTFOLIO — style.css
+   Темна минималистичка естетика, голема типографија
+   ========================================================= */
+
+/* ---------- 1. Променливи (боите лесно се менуваат овде) ---------- */
+:root {
+  --bg: #0a0a0a;
+  --text: #f5f5f5;
+  --muted: #9a9a9a;
+  --line: rgba(255, 255, 255, 0.1);
+
+  --font-display: "Syne", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 2. Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, video { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+.container { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 var(--pad); }
+
+/* ---------- 3. Header ---------- */
+.header {
+  position: fixed; inset: 0 0 auto 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.5rem var(--pad);
+  background: transparent;
+  transition: background 0.4s, backdrop-filter 0.4s, padding 0.4s, border-color 0.4s;
+  border-bottom: 1px solid transparent;
+}
+.header.scrolled {
+  background: rgba(10, 10, 10, 0.6);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  padding: 1rem var(--pad);
+  border-bottom-color: var(--line);
+}
+.logo { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.08em; font-size: 1rem; }
+
+.nav { display: flex; gap: 2.5rem; }
+.nav a {
+  font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); position: relative; transition: color 0.3s;
+}
+.nav a::after {
+  content: ""; position: absolute; left: 0; bottom: -4px; width: 100%; height: 1px;
+  background: var(--text); transform: scaleX(0); transform-origin: right;
+  transition: transform 0.4s var(--ease);
+}
+.nav a:hover { color: var(--text); }
+.nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.nav-toggle { display: none; background: none; border: 0; width: 32px; height: 32px; position: relative; cursor: pointer; }
+.nav-toggle span { position: absolute; left: 4px; right: 4px; height: 1px; background: var(--text); transition: transform 0.4s var(--ease); }
+.nav-toggle span:first-child { top: 12px; }
+.nav-toggle span:last-child { top: 20px; }
+.nav-toggle.open span:first-child { transform: translateY(4px) rotate(45deg); }
+.nav-toggle.open span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+/* ---------- 4. Hero ---------- */
+.hero {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: flex-end; overflow: hidden;
+}
+.hero__bg { position: absolute; inset: 0; z-index: 0; }
+.hero__overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(to top, rgba(10,10,10,1) 0%, rgba(10,10,10,0.55) 45%, rgba(10,10,10,0.35) 100%);
+}
+.hero__content { position: relative; z-index: 2; padding: 0 var(--pad) 9rem; width: 100%; }
+.hero__title {
+  font-family: var(--font-display); font-weight: 800; line-height: 0.92;
+  font-size: clamp(3.5rem, 15vw, 14rem); letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.line { display: block; overflow: hidden; }
+.line__inner { display: block; transform: translateY(110%); animation: lineUp 1.2s var(--ease) forwards; }
+.line:nth-child(2) .line__inner { animation-delay: 0.15s; }
+@keyframes lineUp { to { transform: translateY(0); } }
+
+.hero__subtitle { max-width: 520px; margin-top: 2rem; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.15rem); }
+
+/* Индикатор за скролање */
+.scroll-indicator {
+  position: absolute; z-index: 2; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+  font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted);
+}
+.scroll-indicator__line { width: 1px; height: 48px; background: var(--line); position: relative; overflow: hidden; }
+.scroll-indicator__line::after {
+  content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 50%;
+  background: var(--text); animation: scrollLine 2s var(--ease) infinite;
+}
+@keyframes scrollLine { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+
+/* ---------- 5. Општи секции ---------- */
+.section { padding: clamp(5rem, 12vw, 10rem) 0; border-top: 1px solid var(--line); }
+.eyebrow { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem; }
+.section__title {
+  font-family: var(--font-display); font-weight: 700; line-height: 1.05;
+  font-size: clamp(2.2rem, 6vw, 5rem); letter-spacing: -0.02em; margin-bottom: 3rem;
+}
+
+/* ---------- 6. About ---------- */
+.about__grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.about__text p:not(.eyebrow) { color: var(--muted); font-size: 1.1rem; margin-bottom: 1.25rem; max-width: 520px; }
+.about__image { aspect-ratio: 4 / 5; overflow: hidden; background: #151515; }
+.about__image img { transition: transform 1.2s var(--ease); }
+.about__image:hover img { transform: scale(1.06); }  /* subtle zoom on hover */
+
+/* ---------- 7. Work grid (асиметричен) ---------- */
+.work__grid {
+  display: grid; grid-template-columns: repeat(12, 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+}
+.card { grid-column: span 4; }
+.card--wide { grid-column: span 7; }
+.card--tall { grid-column: span 5; }
+.card:nth-child(3) { grid-column: span 5; }
+.card:nth-child(4) { grid-column: span 7; }
+.card:nth-child(5) { grid-column: 4 / span 6; }
+
+.card__media { aspect-ratio: 4 / 3; overflow: hidden; background: #151515; }
+.card--tall .card__media { aspect-ratio: 4 / 5; }
+.card__media img, .card__media video { transition: transform 1s var(--ease), filter 0.6s; filter: grayscale(0.3); }
+.card:hover .card__media img, .card:hover .card__media video { transform: scale(1.05); filter: grayscale(0); }
+
+.card__info { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+.card__info h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.2rem; }
+.card__info span { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.05em; }
+
+/* ---------- 8. Media gallery ---------- */
+.media__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.75rem, 1.5vw, 1.5rem); }
+.media__grid figure { aspect-ratio: 3 / 4; overflow: hidden; background: #151515; }
+.media__grid figure:nth-child(even) { transform: translateY(2.5rem); }
+.media__grid img { transition: transform 1s var(--ease); }
+.media__grid figure:hover img { transform: scale(1.07); }
+
+/* ---------- 9. Footer / Contact ---------- */
+.footer { padding: clamp(5rem, 12vw, 10rem) 0 2rem; border-top: 1px solid var(--line); }
+.footer__cta {
+  display: inline-block; font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(2.5rem, 10vw, 9rem); line-height: 1; letter-spacing: -0.03em;
+  transition: color 0.4s;
+}
+.footer__cta .arrow { display: inline-block; margin-left: 0.2em; color: var(--muted); transition: transform 0.5s var(--ease), color 0.4s; }
+.footer__cta:hover .arrow { transform: translate(0.1em, -0.1em); color: var(--text); }
+.footer__email { margin-top: 2rem; font-size: 1.2rem; color: var(--muted); }
+.footer__email a { border-bottom: 1px solid var(--line); transition: color 0.3s, border-color 0.3s; }
+.footer__email a:hover { color: var(--text); border-color: var(--text); }
+
+.footer__bottom {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;
+  margin-top: clamp(4rem, 8vw, 7rem); padding-top: 2rem; border-top: 1px solid var(--line);
+}
+.socials { display: flex; gap: 2rem; flex-wrap: wrap; }
+.socials a { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); transition: color 0.3s; }
+.socials a:hover { color: var(--text); }
+.copyright { font-size: 0.8rem; color: var(--muted); }
+
+/* ---------- 10. Reveal анимации (активирани од main.js) ---------- */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.media__grid figure.reveal.visible:nth-child(even) { transform: translateY(2.5rem); }
+
+/* ---------- 11. Responsive ---------- */
+@media (max-width: 900px) {
+  .about__grid { grid-template-columns: 1fr; }
+  .card, .card--wide, .card--tall,
+  .card:nth-child(3), .card:nth-child(4), .card:nth-child(5) { grid-column: span 12; }
+  .media__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 720px) {
+  .nav-toggle { display: block; }
+  .nav {
+    position: fixed; inset: 0; background: rgba(10,10,10,0.97);
+    flex-direction: column; justify-content: center; align-items: center; gap: 2rem;
+    opacity: 0; pointer-events: none; transition: opacity 0.4s;
+  }
+  .nav.open { opacity: 1; pointer-events: auto; }
+  .nav a { font-family: var(--font-display); font-size: 2rem; color: var(--text); text-transform: none; letter-spacing: 0; }
+  .nav-toggle { z-index: 101; }
+  .hero__content { padding-bottom: 7rem; }
+  .footer__bottom { flex-direction: column; align-items: flex-start; }
+}
+
+/* Респект за корисници кои претпочитаат помалку движење */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .line__inner { transition: none; animation: none; opacity: 1; transform: none; }
+}
+
+/* ---------- 12. Media: кола со видеа (секое коло = нов ред) ---------- */
+.rounds { display: flex; flex-direction: column; gap: clamp(2.5rem, 5vw, 4.5rem); }
+.round { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.round__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; margin-bottom: 1.25rem; }
+.round__no { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.round__match { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.2rem, 2.4vw, 2rem); letter-spacing: -0.01em; line-height: 1.2; }
+.round__date { margin-left: auto; font-size: 0.8rem; color: var(--muted); letter-spacing: 0.08em; }
+
+/* 1 видео = 1 колона, 2 = 2 колони, 3+ = 3 колони (преминува во нов ред) */
+.round__videos { display: grid; gap: clamp(0.75rem, 1.5vw, 1.25rem); grid-template-columns: repeat(3, 1fr); }
+.round__videos[data-count="1"] { grid-template-columns: minmax(0, 720px); }
+.round__videos[data-count="2"] { grid-template-columns: repeat(2, 1fr); }
+.round__videos video { height: auto; aspect-ratio: 16 / 9; background: #151515; }
+
+.round__soon { color: var(--muted); font-size: 0.9rem; }
+.round__full { display: inline-block; margin-top: 1.25rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); transition: color 0.3s, border-color 0.3s; }
+.round__full:hover { color: var(--text); border-color: var(--text); }
+
+@media (max-width: 900px) {
+  .round__videos, .round__videos[data-count="2"], .round__videos[data-count="3"] { grid-template-columns: repeat(2, 1fr); }
+  .round__videos[data-count="1"] { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .round__videos, .round__videos[data-count="2"], .round__videos[data-count="3"] { grid-template-columns: 1fr; }
+  .round__date { margin-left: 0; }
+}
